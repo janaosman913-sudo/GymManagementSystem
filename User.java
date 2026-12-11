@@ -8,12 +8,32 @@ public class User {
     private String role;
   
 public User (int id, String name, String email, String password, String phone, String role){
+ try{
+     if(name == null || name.isEmpty()){
+         throw new IllegalArgumentException("Name cannot be empty");
+     }
+     if(email == null || !email.contains("@") ){
+         throw new IllegalArgumentException("Please enter a valid email address");
+     }
+     if(password == null || password.length()<5){
+         throw new IllegalArgumentException("Password must be at least 5 characters");
+     }
     this.id = id;
     this.name = name;
     this.email = email;
     this.password = password;
     this.phone = phone;
     this.role = role;
+}
+ catch(IllegalArgumentException e){
+     System.out.println("Invalid user data:" +e.getMessage());
+     this.id = id;
+    this.name = "Anonymous";
+    this.email = "anonymous@gmail.com";
+    this.password = "12345678";
+    this.phone = "010000000";
+    this.role = "member";
+ }
 }
 public int getId(){return id;}
 public String getName(){return name;}
@@ -28,7 +48,12 @@ public void setEmail(String email){this.email = email;}
 public void setPassword(String password){this.password = password;}
 public void setPhone(String phone){this.phone = phone;}
 public void setRole(String role){this.role = role;}
+
+public String toFileString(){
+    return id + "," + name + "," + email + "," + password + "," + phone + "," + role;
 }
+}
+
 
 
 
